@@ -1,0 +1,115 @@
+<section class="w-screen h-screen flex flex-col md:flex-row">
+    <!-- DISEÑO DEL DRAWER EN PANTALLAS GRANDES -->
+    <div
+        class="hidden md:flex flex-1 min-w-[300px] max-w-[350px] p-5 items-center flex-col bg-gradient-to-b from-[#6C4AB6] to-[#B69CFF]">
+        <h3 class="font-bold text-3xl w-full text-[#EDEDED]">DASHBOARD</h3>
+        <div class="divider divider-primary"></div>
+
+        <ul class="list rounded-box w-full">
+
+            <li routerLink="/dashboard" class="list-row flex items-center cursor-pointer mb-2"
+                routerLinkActive="bg-[#8E7AB5]">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="#EDEDED"
+                            d="M6 19h3.692v-5.884h4.616V19H18v-9l-6-4.538L6 10zm-1 1V9.5l7-5.288L19 9.5V20h-5.692v-5.884h-2.616V20zm7-7.77" />
+                    </svg>
+                </div>
+
+                <h3 class="font-extralight text-[15px] text-[#EDEDED]">Libros</h3>
+
+            </li>
+
+            <li onclick="my_modal_3.showModal()" class="list-row flex items-center cursor-pointer mb-2"
+                routerLinkActive="bg-base-300">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="#EDEDED" d="M11 13H5v-2h6V5h2v6h6v2h-6v6h-2z" />
+                    </svg>
+                </div>
+
+                <h3 class="font-extralight text-[15px] text-[#EDEDED]">Agregar</h3>
+
+            </li>
+
+            <li class="list-row flex items-center cursor-pointer mb-2" routerLinkActive="bg-base-300">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="#EDEDED"
+                            d="M11.5 15.308h1v-4.689l2.1 2.089l.708-.708L12 8.692L8.692 12l.708.708l2.1-2.089zM7.616 20q-.691 0-1.153-.462T6 18.384V6H5V5h4v-.77h6V5h4v1h-1v12.385q0 .69-.462 1.153T16.384 20zM17 6H7v12.385q0 .23.192.423t.423.192h8.77q.23 0 .423-.192t.192-.423zM7 6v13z" />
+                    </svg>
+                </div>
+
+                <h3 class="font-extralight text-[15px] text-[#EDEDED]">Basurero</h3>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- DISEÑO DEL DRAWER EN PANTALLAS PEQUEÑAS -->
+    <div class="drawer md:hidden">
+        <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
+        <div class="drawer-content flex flex-col">
+            <!-- Navbar -->
+            <div class="navbar bg-gradient-to-br from-[#6C4AB6] to-[#B69CFF] w-full">
+                <div class="flex-none lg:hidden">
+                    <label for="my-drawer-2" aria-label="open sidebar" class="btn btn-square btn-ghost">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            class="inline-block h-6 w-6 stroke-purple-200">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </label>
+                </div>
+                <h3 class="font-bold text-2xl w-full text-[#EDEDED]">DASHBOARD</h3>
+            </div>
+        </div>
+        <div class="drawer-side">
+            <label for="my-drawer-2" aria-label="close sidebar" class="drawer-overlay"></label>
+            <ul class="menu bg-gradient-to-b from-[#6C4AB6] to-[#B69CFF] min-h-full w-80 p-4 list">
+                <!-- Sidebar content here -->
+                <li routerLink="/dashboard" class="list-row flex flex-row items-center cursor-pointer mb-2" 
+                routerLinkActive="bg-[#8E7AB5]">
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="#EDEDED"
+                                d="M6 19h3.692v-5.884h4.616V19H18v-9l-6-4.538L6 10zm-1 1V9.5l7-5.288L19 9.5V20h-5.692v-5.884h-2.616V20zm7-7.77" />
+                        </svg>
+                    </div>
+
+                    <h3 class="font-extralight text-[15px] text-[#EDEDED]">Libros</h3>
+                </li>
+                <li class="list-row flex flex-row items-center cursor-pointer mb-2 drawer-overlay"
+                    onclick="my_modal_3.showModal()" 
+                >
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="#EDEDED" d="M11 13H5v-2h6V5h2v6h6v2h-6v6h-2z" />
+                        </svg>
+                    </div>
+    
+                    <h3 class="font-extralight text-[15px] text-[#EDEDED]">Agregar</h3>
+                </li>
+                <li class="list-row flex flex-row items-center cursor-pointer mb-2">
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="#EDEDED"
+                                d="M11.5 15.308h1v-4.689l2.1 2.089l.708-.708L12 8.692L8.692 12l.708.708l2.1-2.089zM7.616 20q-.691 0-1.153-.462T6 18.384V6H5V5h4v-.77h6V5h4v1h-1v12.385q0 .69-.462 1.153T16.384 20zM17 6H7v12.385q0 .23.192.423t.423.192h8.77q.23 0 .423-.192t.192-.423zM7 6v13z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="font-extralight text-[15px] text-[#EDEDED]">Basurero</h3>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Ccontenido de la pagina -->
+    <div class="flex flex-4 p-10 bg-[#F6F3FF] overflow-y-scroll">
+        <div class="flex-1 w-full h-full">
+            <router-outlet />
+        </div>
+    </div>
+</section>

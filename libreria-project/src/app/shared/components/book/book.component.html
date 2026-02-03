@@ -1,0 +1,12 @@
+<div class="bg-[#E3DFFD] p-5 w-[200px] flex flex-col items-center rounded-xl shadow-md/30 hover:scale-[1.04] cursor-pointer"
+    (click)="onSelectBook()"
+>
+    <img 
+        [src]="libro().portada" 
+        [alt]="libro().nombre"
+        class="object-cover h-[250px] rounded-md"
+    />
+    <h3 class="text-[#3E1E68] w-full mb-3 text-md font-bold">{{libro().nombre}}</h3>
+    <p class="text-[#3E1E68] w-full text-right text-xs italic">{{libro().autor}}</p>
+    <p class="text-[#3E1E68] w-full text-right text-xs italic">{{libro().annio}}</p>
+</div>

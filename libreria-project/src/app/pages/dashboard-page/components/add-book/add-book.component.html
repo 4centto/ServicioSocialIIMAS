@@ -1,0 +1,89 @@
+<!-- You can open the modal using ID.showModal() method -->
+<dialog id="my_modal_3" class="modal">
+    <div class=" bg-[#f9f9f9] w-11/12 md:w-8/12 relative p-10 rounded-2xl h-[700px] overflow-y-scroll md:overflow-y-hidden">
+        <form method="dialog">
+            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 text-red-950 bg-white">✕</button>
+        </form>
+        <h3 class="text-lg font-bold text-[#000]">AGREGAR LIBRO</h3>
+        <div class="divider divider-accent"></div>
+
+        <form class="w-full" [formGroup]="myForm">
+            <div class="flex flex-col md:flex-row w-full gap-10">
+
+                <div class="flex flex-1 flex-col md:border-r-1 md:pr-10 border-neutral">
+
+                    <label class="input bg-white outline-1 outline-gray-400 text-base-100 w-full">
+                        <input type="text" placeholder="Nombre del libro" maxlength="80" class="placeholder-gray-400"
+                            formControlName="name" />
+                    </label>
+
+                    <label class="input bg-white outline-1 outline-gray-400 text-base-100 w-full mt-3">
+                        <input type="text" placeholder="Autor" maxlength="80" class="placeholder-gray-400"
+                            formControlName="author" />
+                    </label>
+
+                    <label class="input bg-white outline-1 outline-gray-400 text-base-100 w-full mt-3">
+                        <input type="number" placeholder="Año" maxlength="4" class="placeholder-gray-400"
+                            formControlName="year" />
+                    </label>
+
+                    <textarea
+                        class="textarea bg-white outline-1 outline-gray-400 text-base-100 w-full mt-3 resize-none placeholder-gray-400"
+                        placeholder="Reseña" maxlength="350" rows="10" formControlName="review"></textarea>
+
+                    <p class="text-gray-400 mt-5">Valoracion</p>
+                    <div class="w-full flex flex-row">
+                        @for (i of [].constructor(5); track $index) {
+                            @if(($index+1) <= getStars){
+                                <svg class="cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" (click)="setStars(($index+1))">
+                                    <path class="fill-amber-300" d="M17.56 21a1 1 0 0 1-.46-.11L12 18.22l-5.1 2.67a1 1 0 0 1-1.45-1.06l1-5.63l-4.12-4a1 1 0 0 1-.25-1a1 1 0 0 1 .81-.68l5.7-.83l2.51-5.13a1 1 0 0 1 1.8 0l2.54 5.12l5.7.83a1 1 0 0 1 .81.68a1 1 0 0 1-.25 1l-4.12 4l1 5.63a1 1 0 0 1-.4 1a1 1 0 0 1-.62.18"/>
+                                </svg>
+                            } @else {
+                                <svg class="cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" (click)="setStars(($index+1))">
+                                    <path class="fill-gray-300" d="M17.56 21a1 1 0 0 1-.46-.11L12 18.22l-5.1 2.67a1 1 0 0 1-1.45-1.06l1-5.63l-4.12-4a1 1 0 0 1-.25-1a1 1 0 0 1 .81-.68l5.7-.83l2.51-5.13a1 1 0 0 1 1.8 0l2.54 5.12l5.7.83a1 1 0 0 1 .81.68a1 1 0 0 1-.25 1l-4.12 4l1 5.63a1 1 0 0 1-.4 1a1 1 0 0 1-.62.18M12 16.1a.9.9 0 0 1 .46.11l3.77 2l-.72-4.21a1 1 0 0 1 .29-.89l3-2.93l-4.2-.62a1 1 0 0 1-.71-.56L12 5.25L10.11 9a1 1 0 0 1-.75.54l-4.2.62l3 2.93a1 1 0 0 1 .29.89l-.72 4.16l3.77-2a.9.9 0 0 1 .5-.04"/>
+                                </svg>
+                            }
+                        }
+                    </div>
+
+                </div>
+
+                <div class="flex flex-1 flex-col">
+                    <select class="select w-full bg-white text-gray-400 border-gray-400"
+                        (change)="addCathegory(selectedCathegory.value)"
+                        #selectedCathegory
+                    >
+                        <option disabled selected>Selecciona una categoria</option>
+                        @for (categoria of categorias; track categoria) {
+                            <option>{{categoria}}</option>
+                        }
+                    </select>
+
+                    <div class="flex flex-row gap-2 mt-2 flex-wrap">
+                        @for (categoria of myForm.get("cathegories")?.value; track categoria; let $idx = $index;) {
+                            <p class="p-1 border-1 border-gray-300 rounded-[5px] text-gray-300 h-fit cursor-pointer"
+                                (click)="takeOutCathegory($idx)"
+                            >
+                                {{categoria}}
+                            </p>
+                        }
+                    </div>
+
+                    <p class="text-gray-400 mt-5">Seleccionar portada</p>
+                    <input type="file"
+                        class="file-input file-input-ghost text-gray-400 file-input-primary border-2 border-gray-400"
+                            (change)="onFileSelected($event)"
+                        />
+
+                    <button class="btn bg-black block md:absolute m-10 md:mt-0 right-5 bottom-5 text-white" (click)="imprimirValores()">
+                        AGREGAR
+                    </button>
+
+                </div>
+
+            </div>
+        </form>
+
+
+    </div>
+</dialog>

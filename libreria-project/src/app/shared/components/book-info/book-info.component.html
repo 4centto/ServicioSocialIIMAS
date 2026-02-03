@@ -1,0 +1,39 @@
+<!-- You can open the modal using ID.showModal() method -->
+<dialog id="my_modal_4" class="modal">
+    <div
+        class=" bg-[#f9f9f9] w-11/12 md:w-8/12 relative p-10 rounded-2xl h-[700px] overflow-y-scroll md:overflow-y-hidden">
+        <form method="dialog">
+            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 text-red-950 bg-white">✕</button>
+        </form>
+        <h3 class="text-lg font-bold text-[#000]">{{booksService.selectedBook()?.nombre}}</h3>
+        <div class="divider divider-accent"></div>
+
+        <div class="flex flex-col xl:flex-row justify-center gap-5 items-center xl:items-start">
+
+            <div class="flex-1 w-[100%] h-[100%] max-w-[400px]">
+                <img
+                    [src]="booksService.selectedBook()?.portada"
+                    class="w-[100%] h-[100%] object-cover"
+                />
+                <p class="text-right text-[#808080] text-xs italic">{{booksService.selectedBook()?.autor}}</p>
+                <p class="text-right text-[#808080] text-xs italic">{{booksService.selectedBook()?.annio}}</p>
+            </div>
+
+            <div class="flex-2 h-full w-full">
+                <p class="text-[#808080]">{{booksService.selectedBook()?.resennia}}</p>
+                <p class="text-[#808080] mt-5 italic">
+                    <span class="text-[#606060] font-bold">Categorias: </span>
+                    @for (categoria of booksService.selectedBook()?.categoria; track categoria; let idx = $index) {
+                        @if (idx === 0) {
+                            {{categoria}}
+                        } @else {
+                            | {{categoria}}
+                        }
+                    }
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</dialog>

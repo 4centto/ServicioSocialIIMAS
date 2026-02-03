@@ -1,0 +1,8 @@
+<div class="carousel rounded-box w-full h-xs lg:h-[400px] shadow-xl/10">
+    @for (imagen of imagesArray; track $index) {
+        <div class="carousel-item w-full">
+            <img src="/images/carousel/{{imagen}}" class="w-full object-cover"
+                alt="Convocatorias UNAM" />
+        </div>
+    }
+</div>

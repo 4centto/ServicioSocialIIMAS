@@ -1,0 +1,22 @@
+<div class="flex flex-row items-center justify-center gap-5 mt-5 flex-wrap">
+    <div class="cursor-pointer w-[50px] sm:w-[70px] lg:w-[100px] outline-purple-900 outline-2 flex items-center 
+    justify-center p-2 rounded-[6px] lg:rounded-box shadow-md/10"
+        (click)="onHandleClicked('Todo')"
+        [class.bg-purple-900]="this.selectedCathegory() == 'Todo'"
+    >
+        <p class="text-purple-900 text-xs lg:text-[1em]"
+            [class.text-white]="this.selectedCathegory() == 'Todo'"
+        >Todo</p>
+    </div>
+    @for (cathegory of cathegoriesArray; track $index) {
+    <div class="cursor-pointer w-[50px] sm:w-[70px] lg:w-[100px] outline-purple-900 outline-2 flex items-center 
+    justify-center p-2 rounded-[6px] lg:rounded-box shadow-md/10"
+        (click)="onHandleClicked(cathegory)"
+        [class.bg-purple-900]="this.selectedCathegory() == cathegory"
+    >
+        <p class="text-purple-900 text-xs lg:text-[1em]"
+            [class.text-white]="this.selectedCathegory() == cathegory"
+        >{{cathegory}}</p>
+    </div>
+    }
+</div>

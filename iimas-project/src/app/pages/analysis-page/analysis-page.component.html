@@ -1,0 +1,17 @@
+<section class="py-15 w-full flex items-center flex-col" id="show-data-request">
+    <h2 class="text-5xl mb-10 mt-10 font-bold">ANALISIS DE LOS DATOS</h2>
+
+    <table-data [tableData]="this.apiRequestService.apiData()!.completitud" />
+
+    <button class="btn btn-outline text-purple-950 border-purple-950 mt-10" onclick="my_modal_4.showModal()">VER PREVIEW</button>
+    <button class="btn btn-neutral bg-purple-950 mt-5"
+        [routerLink]="[`/indice${this.pageStateService.selectedIndice()}/mapas`]"
+    >CONTINUAR</button>
+
+    <modal-dialog
+        modalTitle="Visualizacion"
+    >
+        <table-data [tableData]="this.apiRequestService.apiData()!.preview" />
+    </modal-dialog>
+
+</section>

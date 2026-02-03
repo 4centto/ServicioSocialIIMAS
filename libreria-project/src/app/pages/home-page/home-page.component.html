@@ -1,0 +1,29 @@
+<books-header />
+
+<section class="w-screen h-screen bg-[#F6F3FF] p-3 lg:p-10 overflow-y-scroll">
+
+    <book-info />
+
+    <div class="w-full flex flex-col items-center">
+        <home-carousel />
+
+        <home-cathegories
+            [selectedCathegory]="query()"
+            (cathegoryClicked)="onCathegoryClicked($event)"
+        />
+
+    </div>
+
+    <books-section>
+        @for (libro of libros; track libro.nombre) {
+            <book
+                [libro]="libro"
+                (selectBook)="onSelectedLibro(libro)"
+                onclick="my_modal_4.showModal()"
+            />
+        }
+    </books-section>
+
+</section>
+
+<books-footer />

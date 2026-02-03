@@ -1,0 +1,29 @@
+<section class="flex items-center justify-center h-screen bg-base-200 flex-col">
+    <p class="text-left text-xl font-bold w-xl pl-5 mb-1 underline text-purple-950">
+        SUBIR ARCHIVOS
+    </p>
+
+    <div class="border-solid w-xl h-[300px] border-3 rounded-2xl border-purple-950 flex justify-center items-center relative overflow-hidden"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event, inputFiles)"
+    >
+        @if (this.apiRequest.requestLoading()) {
+            <loader />
+        }
+        <fieldset class="fieldset">
+            <input type="file" class="file-input bg-purple-950 text-white" [multiple]="false"
+                (change)="this.chooseFiles(inputFiles.files)" #inputFiles />
+        </fieldset>
+    </div>
+    <small class="w-xl text-right mt-2">{{apiRequest.apiData()?.message}}</small>
+
+    @if (this.pageStateService.selectedFiles() && !this.apiRequest.requestLoading()) {
+        <div class="mt-5 w-xl flex items-center justify-end gap-2">
+            <button class="btn btn-outline text-purple-950 border-purple-950"
+                (click)="this.resetFiles(inputFiles)"
+            >REINICIAR</button>
+            <button class="btn btn-neutral bg-purple-950" (click)="this.continue()">CONTINUAR</button>
+        </div>
+    }
+</section>

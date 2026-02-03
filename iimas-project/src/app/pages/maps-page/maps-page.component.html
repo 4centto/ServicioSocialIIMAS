@@ -1,0 +1,31 @@
+@if (isLoading() || isDownloading()) {
+    <loader />
+} @else {
+    @if(!pdfExists()){
+        <section class="py-15 w-full flex items-center flex-col" id="show-maps-request">
+            <h2 class="text-5xl mb-10 mt-10 font-bold">MAPAS</h2>
+        
+            <div class="tabs tabs-box w-11/12 h-screen p-6 bg-white border-4 border-purple-950">
+                <input type="radio" name="my_tabs_6" class="tab" aria-label="Autores" checked="checked"
+                    [ngClass]="{'text-purple-950 font-bold text-xl': isActive() == 1}" (click)="isActive.set(1)" />
+                <div class="tab-content">
+                    <iframe id="map1Frame" class="w-full h-full"></iframe>
+                </div>
+        
+                <input type="radio" name="my_tabs_6" class="tab" aria-label="Estudios"
+                    [ngClass]="{'text-purple-950 font-bold text-xl': isActive() == 2}" (click)="isActive.set(2)" />
+                <div class="tab-content">
+                    <iframe id="map2Frame" class="w-full h-full"></iframe>
+                </div>
+            </div>
+        
+            <button class="btn btn-outline text-purple-950 border-purple-950 mt-10" (click)="onGoBack()">REGRESAR</button>
+            <button class="btn btn-neutral bg-purple-950 mt-5"
+                (click)="onDownloadPDF()"
+            >DESCARGAR</button>
+        </section>
+    } @else {
+        <finished-download-message />
+    }
+
+}
